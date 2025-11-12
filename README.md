@@ -21,6 +21,41 @@ SentryLab is a production security operations center (SOC) implementation monito
 - **Real-Time Threat Detection**: SSH brute force, file integrity monitoring, rootkit detection
 - **Production Uptime**: 99.9% availability with automated health checks
 
+### 📊 Production Results (24 Hours)
+
+| Metric | Value |
+|--------|-------|
+| **SSH Attacks Detected** | 693 |
+| **Unique Attacker IPs** | 37 |
+| **Monitored Endpoints** | 4 (3 active) |
+| **Vulnerabilities Tracked** | 2,404 (26 critical) |
+| **Detection Latency** | < 5 seconds |
+| **Automated Response Time** | < 7 seconds |
+
+---
+
+## 📸 Screenshots
+
+![SSH Attack Detection](screenshots/01-ssh-attacks-507-detected.png)
+*507 SSH brute force attacks detected on portfolio-hub server using custom Rule 100002*
+
+![Forensic Investigation](screenshots/02-forensic-event-details.png)
+*Deep event inspection showing complete forensic context for security analysis*
+
+![Multi-Server Monitoring](screenshots/03-agent-monitoring-overview.png)
+*4 endpoints monitored across Ubuntu, macOS, and Windows platforms*
+
+![neural-lab Attacks](screenshots/04-neural-lab-186-attacks.png)
+*186 attacks detected on neural-lab-prod infrastructure*
+
+![Security Dashboard](screenshots/05-dashboard-overview.png)
+*Complete SOC dashboard with security modules and compliance frameworks*
+
+![Vulnerability Management](screenshots/06-vulnerability-detection.png)
+*2,404 vulnerabilities tracked with 26 critical CVEs requiring immediate attention*
+
+See [screenshots/README.md](screenshots/README.md) for detailed analysis of each screenshot.
+
 ---
 
 ## 🏗️ Architecture
