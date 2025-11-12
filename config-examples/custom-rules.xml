@@ -1,0 +1,246 @@
+<!--
+  Custom Wazuh Detection Rules for SentryLab
+
+  These rules extend the default Wazuh ruleset with custom detections
+  specific to our infrastructure monitoring needs.
+
+  Location: /var/ossec/etc/rules/local_rules.xml
+-->
+
+<group name="custom,">
+
+  <!-- Docker Container Security Rules -->
+
+  <rule id="100001" level="3">
+    <if_sid>87900</if_sid>
+    <field name="docker.Action">^start$</field>
+    <description>Docker: Container started</description>
+    <group>docker,pci_dss_10.6.1,</group>
+  </rule>
+
+  <rule id="100002" level="5">
+    <if_sid>87900</if_sid>
+    <field name="docker.Action">^stop$</field>
+    <description>Docker: Container stopped unexpectedly</description>
+    <group>docker,pci_dss_10.6.1,</group>
+  </rule>
+
+  <rule id="100003" level="8">
+    <if_sid>87900</if_sid>
+    <field name="docker.Action">^exec_start$</field>
+    <description>Docker: Command executed inside container</description>
+    <group>docker,pci_dss_10.2.5,</group>
+  </rule>
+
+  <rule id="100004" level="10">
+    <if_sid>100002</if_sid>
+    <field name="docker.status">^start$</field>
+    <same_field>docker.id</same_field>
+    <description>Docker: Container restart loop detected</description>
+    <group>docker,availability,</group>
+  </rule>
+
+  <!-- SSH Security Enhancements -->
+
+  <rule id="100010" level="8">
+    <if_sid>5710</if_sid>
+    <srcip>!192.168.0.0/16</srcip>
+    <description>SSH: Authentication failure from external IP</description>
+    <group>authentication_failed,pci_dss_10.2.4,</group>
+  </rule>
+
+  <rule id="100011" level="10">
+    <if_sid>100010</if_sid>
+    <frequency>5</frequency>
+    <timeframe>300</timeframe>
+    <description>SSH: Multiple failed logins from external IP - possible brute force</description>
+    <group>authentication_failures,pci_dss_11.4,</group>
+  </rule>
+
+  <rule id="100012" level="5">
+    <if_sid>5715</if_sid>
+    <match>Accepted publickey</match>
+    <description>SSH: Successful login using SSH key</description>
+    <group>authentication_success,pci_dss_10.2.5,</group>
+  </rule>
+
+  <rule id="100013" level="8">
+    <if_sid>5715</if_sid>
+    <match>Accepted password</match>
+    <description>SSH: Successful login using password (should use keys!)</description>
+    <group>authentication_success,pci_dss_10.2.5,</group>
+  </rule>
+
+  <!-- System File Integrity Monitoring -->
+
+  <rule id="100020" level="8">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/passwd$</field>
+    <description>FIM: Password file modified</description>
+    <group>syscheck,pci_dss_11.5,</group>
+  </rule>
+
+  <rule id="100021" level="10">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/shadow$</field>
+    <description>FIM: Shadow password file modified - critical!</description>
+    <group>syscheck,pci_dss_11.5,</group>
+  </rule>
+
+  <rule id="100022" level="9">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/sudoers$</field>
+    <description>FIM: Sudoers configuration changed</description>
+    <group>syscheck,pci_dss_11.5,</group>
+  </rule>
+
+  <rule id="100023" level="7">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/ssh/sshd_config$</field>
+    <description>FIM: SSH daemon configuration modified</description>
+    <group>syscheck,pci_dss_2.2.4,</group>
+  </rule>
+
+  <!-- Network Security Rules -->
+
+  <rule id="100030" level="6">
+    <decoded_as>iptables</decoded_as>
+    <match>DPT=22</match>
+    <description>Firewall: SSH connection blocked by iptables</description>
+    <group>firewall,pci_dss_1.4,</group>
+  </rule>
+
+  <rule id="100031" level="5">
+    <if_sid>100030</if_sid>
+    <frequency>10</frequency>
+    <timeframe>60</timeframe>
+    <description>Firewall: Multiple SSH connections blocked - port scanning detected</description>
+    <group>firewall,recon,pci_dss_11.4,</group>
+  </rule>
+
+  <!-- Service-Specific Rules -->
+
+  <rule id="100040" level="3">
+    <decoded_as>nginx</decoded_as>
+    <field name="status">^200$|^30\d$</field>
+    <description>Nginx: Successful request</description>
+    <group>web,access,</group>
+  </rule>
+
+  <rule id="100041" level="5">
+    <decoded_as>nginx</decoded_as>
+    <field name="status">^40\d$</field>
+    <description>Nginx: Client error (4xx)</description>
+    <group>web,access,</group>
+  </rule>
+
+  <rule id="100042" level="7">
+    <decoded_as>nginx</decoded_as>
+    <field name="status">^50\d$</field>
+    <description>Nginx: Server error (5xx)</description>
+    <group>web,errors,</group>
+  </rule>
+
+  <rule id="100043" level="10">
+    <if_sid>100042</if_sid>
+    <frequency>5</frequency>
+    <timeframe>60</timeframe>
+    <description>Nginx: Multiple server errors - possible service degradation</description>
+    <group>web,errors,service_availability,</group>
+  </rule>
+
+  <!-- Anomaly Detection Rules -->
+
+  <rule id="100050" level="6">
+    <if_sid>5402</if_sid>
+    <match>executed</match>
+    <time>22:00-06:00</time>
+    <description>Security: Command executed during off-hours</description>
+    <group>commands,pci_dss_10.2.2,</group>
+  </rule>
+
+  <rule id="100051" level="8">
+    <program_name>sudo</program_name>
+    <match>COMMAND=/bin/bash|/bin/sh</match>
+    <description>Security: Sudo shell spawned</description>
+    <group>privilege_escalation,pci_dss_10.2.2,</group>
+  </rule>
+
+  <rule id="100052" level="10">
+    <program_name>^su$</program_name>
+    <match>Successful su for root</match>
+    <description>Security: User switched to root account</description>
+    <group>privilege_escalation,pci_dss_10.2.2,</group>
+  </rule>
+
+  <!-- Database Security -->
+
+  <rule id="100060" level="5">
+    <decoded_as>postgresql</decoded_as>
+    <match>authentication failed</match>
+    <description>PostgreSQL: Authentication failure</description>
+    <group>authentication_failed,database,</group>
+  </rule>
+
+  <rule id="100061" level="8">
+    <if_sid>100060</if_sid>
+    <frequency>3</frequency>
+    <timeframe>120</timeframe>
+    <description>PostgreSQL: Multiple authentication failures</description>
+    <group>authentication_failures,database,</group>
+  </rule>
+
+  <rule id="100062" level="7">
+    <decoded_as>postgresql</decoded_as>
+    <match>DROP TABLE|DROP DATABASE</match>
+    <description>PostgreSQL: Critical DDL operation (DROP)</description>
+    <group>database,data_loss,</group>
+  </rule>
+
+  <!-- Compliance-Specific Rules (BSI IT-Grundschutz) -->
+
+  <rule id="100070" level="5">
+    <if_sid>550</if_sid>
+    <description>BSI Compliance: File integrity change detected</description>
+    <group>bsi,gdp_iv_35.1,</group>
+  </rule>
+
+  <rule id="100071" level="7">
+    <if_sid>5710</if_sid>
+    <description>BSI Compliance: Authentication failure detected</description>
+    <group>bsi,gdp_iv_35.1,</group>
+  </rule>
+
+  <!-- Active Response Triggers -->
+
+  <rule id="100080" level="10">
+    <if_sid>5710</if_sid>
+    <frequency>8</frequency>
+    <timeframe>120</timeframe>
+    <description>Active Response: SSH brute force - triggering IP block</description>
+    <group>authentication_failures,active_response,</group>
+  </rule>
+
+</group>
+
+<!--
+  Usage Instructions:
+
+  1. Copy this file to: /var/ossec/etc/rules/local_rules.xml
+  2. Restart Wazuh manager: systemctl restart wazuh-manager
+  3. Verify rules loaded: /var/ossec/bin/wazuh-logtest
+
+  Rule Level Guidelines:
+  - 0-3:   Informational
+  - 4-7:   Low to Medium severity
+  - 8-11:  High severity (alert)
+  - 12-15: Critical severity (immediate action required)
+
+  Testing Rules:
+  Use wazuh-logtest to test custom rules against sample logs:
+
+  /var/ossec/bin/wazuh-logtest
+
+  Example log input:
+  Nov 12 14:23:42 server sshd[45267]: Failed password for invalid user admin from 203.0.113.45 port 51241 ssh2
+-->

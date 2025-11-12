@@ -1,0 +1,41 @@
+# Environment variables
+.env
+*.env
+!.env.example
+
+# SSL Certificates and keys
+*.pem
+*.key
+*.crt
+*.csr
+config/certs/
+
+# Data directories
+data/
+logs/
+backups/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
+
+# Sensitive information
+*password*
+*secret*
+*credentials*
+client.keys
+
+# Temporary files
+*.tmp
+*.log
+*.bak
