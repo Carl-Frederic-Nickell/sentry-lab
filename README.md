@@ -175,6 +175,32 @@ Real-time analysis of:
 - Security Configuration Assessment (SCA)
 - Automated evidence collection
 
+### 5. Container Security Monitoring
+
+**Coverage**: 19 production containers across 2 public-facing servers
+
+Leveraging Docker's native journald integration for real-time container security monitoring:
+
+**Detection Capabilities**:
+- **Container Lifecycle Anomalies**: Failed restarts, unexpected crashes, OOM kills
+- **Privileged Container Detection**: Level 10 alerts for containers with elevated privileges
+- **Runtime Security**: Shell execution, command injection attempts
+- **Configuration Issues**: DNS failures, network misconfigurations
+- **Compliance**: MITRE ATT&CK mapping (T1611 Container Escape)
+
+**Custom Detection Rules**:
+- Rule 100050: Container restart failures (Level 7)
+- Rule 100051: Multiple container failures - crash loop detection (Level 9)
+- Rule 100070: DNS configuration issues (Level 5)
+
+**Technical Implementation**:
+- Native Docker journald logging (no custom services required)
+- systemd-managed event streaming
+- Real-time event correlation with frequency-based anomaly detection
+- ~1,000 container events/day monitored
+
+**Approach**: Uses Wazuh's built-in Docker integration rather than custom event streaming, demonstrating understanding of existing tooling and native platform capabilities.
+
 ---
 
 ## 📊 Deployment Stats
@@ -183,7 +209,9 @@ Real-time analysis of:
 |--------|-------|
 | **Active Agents** | 4 |
 | **Platforms Monitored** | Linux, macOS, Windows |
-| **Containers Monitored** | 60+ |
+| **Containers Monitored** | 19 (production) |
+| **Container Events/Day** | ~1,000 |
+| **Custom Detection Rules** | 6 (Docker security) |
 | **Uptime** | 99.9% |
 | **Average Latency** | 18ms (via VPN) |
 | **Deployment Time** | 8 hours (full stack + 4 agents) |
@@ -322,11 +350,13 @@ sentry-lab/
 
 1. **SIEM Implementation**: Deployed enterprise-grade security monitoring platform
 2. **Multi-Platform Support**: Successfully deployed agents on Linux, macOS, Windows
-3. **Network Engineering**: Solved complex routing challenges with VPN subnet routing
-4. **Incident Response**: Created military-style incident reports with full analysis
-5. **Compliance**: Aligned monitoring with BSI IT-Grundschutz (German security standards)
-6. **Automation**: GitLab CI/CD pipeline for automated deployment & backups
-7. **Documentation**: Created comprehensive, professional documentation
+3. **Container Security**: Real-time Docker security monitoring across 19 production containers
+4. **Custom Detection Rules**: Developed 6 container security rules with MITRE ATT&CK mapping
+5. **Network Engineering**: Solved complex routing challenges with VPN subnet routing
+6. **Incident Response**: Created military-style incident reports with full analysis
+7. **Compliance**: Aligned monitoring with BSI IT-Grundschutz (German security standards)
+8. **Automation**: GitLab CI/CD pipeline for automated deployment & backups
+9. **Documentation**: Created comprehensive, professional documentation
 
 ### Challenges Overcome
 
@@ -338,6 +368,9 @@ sentry-lab/
 
 **Problem**: High false positive rate on initial deployment
 **Solution**: Tuned detection rules, adjusted thresholds based on baseline analysis
+
+**Problem**: Container security monitoring requiring complex custom event streaming
+**Solution**: Leveraged Docker's native journald integration instead of custom systemd services, demonstrating understanding of existing platform capabilities
 
 ---
 
