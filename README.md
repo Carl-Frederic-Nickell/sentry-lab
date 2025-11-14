@@ -1,13 +1,14 @@
 # SentryLab: Production SIEM Implementation
 
-**Guard duty meets technical experimentation**
+**Learning Journey: From Zero to Enterprise Security Monitoring**
 
-A production-grade Security Information and Event Management (SIEM) platform built using Wazuh, demonstrating enterprise security monitoring capabilities in a multi-server environment.
+A production-grade Security Information and Event Management (SIEM) platform built using Wazuh 4.9.2. This project showcases real-world enterprise security monitoring skills - from architecture design to custom detection rules - deployed across actual internet-exposed infrastructure.
 
 ![Status](https://img.shields.io/badge/status-production-success)
-![Platform](https://img.shields.io/badge/platform-linux%20%7C%20macOS%20%7C%20windows-blue)
 ![Wazuh](https://img.shields.io/badge/wazuh-4.9.2-orange)
-![Agents](https://img.shields.io/badge/agents-4%20active-green)
+![Platform](https://img.shields.io/badge/platform-linux%20%7C%20macOS%20%7C%20windows-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Learning](https://img.shields.io/badge/learning-documented-blue)
 
 ---
 
