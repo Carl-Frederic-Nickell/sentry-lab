@@ -38,7 +38,7 @@ SentryLab is a production security operations center (SOC) implementation monito
 ## 📸 Screenshots
 
 ![SSH Attack Detection](screenshots/01-ssh-attacks-507-detected.png)
-*507 SSH brute force attacks detected on portfolio-hub server using custom Rule 100002*
+*507 SSH brute force attacks detected on production server using custom Rule 100002*
 
 ![Forensic Investigation](screenshots/02-forensic-event-details.png)
 *Deep event inspection showing complete forensic context for security analysis*
@@ -46,8 +46,8 @@ SentryLab is a production security operations center (SOC) implementation monito
 ![Multi-Server Monitoring](screenshots/03-agent-monitoring-overview.png)
 *4 endpoints monitored across Ubuntu, macOS, and Windows platforms*
 
-![neural-lab Attacks](screenshots/04-neural-lab-186-attacks.png)
-*186 attacks detected on neural-lab-prod infrastructure*
+![Production Server Attacks](screenshots/04-neural-lab-186-attacks.png)
+*186 attacks detected on production infrastructure*
 
 ![Security Dashboard](screenshots/05-dashboard-overview.png)
 *Complete SOC dashboard with security modules and compliance frameworks*

@@ -12,12 +12,12 @@ Visual evidence of production SIEM deployment with real threat detection and inf
 **Shows**:
 - **507 total SSH brute force attacks** detected by custom Rule 100002
 - Attack timeline showing distribution over 24 hours
-- Events from portfolio-hub production server
+- Events from production server
 - Real-time threat detection in action
 
 **Key Metrics**:
 - Total hits: 507
-- Agent: portfolio-hub
+- Agent: production-server-1
 - Rule ID: 100002 (custom SSH brute force detection)
 - Rule Level: 10 (High severity)
 
@@ -60,12 +60,12 @@ Visual evidence of production SIEM deployment with real threat detection and inf
 
 ---
 
-### 4. neural-lab Attack Dashboard (186 Attacks)
+### 4. Production Server Attack Dashboard (186 Attacks)
 **File**: `04-neural-lab-186-attacks.png`
 
 **Shows**:
-- **186 SSH attacks** on neural-lab-prod server
-- Search query: `agent.name:neural-lab-prod AND rule.id:100002`
+- **186 SSH attacks** on production server
+- Search query: `agent.name:production-server-2 AND rule.id:100002`
 - Alert level evolution timeline
 - Top 10 MITRE ATT&CK techniques
 
@@ -128,8 +128,8 @@ Visual evidence of production SIEM deployment with real threat detection and inf
 - **Total Attacks**: 507 + 186 = 693 across infrastructure
 - **Unique Threat Actors**: 37 unique source IPs
 - **Detection Latency**: < 5 seconds
-- **portfolio-hub**: 507 attacks (73%)
-- **neural-lab-prod**: 186 attacks (27%)
+- **Production Server 1**: 507 attacks (73%)
+- **Production Server 2**: 186 attacks (27%)
 
 ### Infrastructure Coverage
 - **Monitored Agents**: 4 (3 active, 1 offline)

@@ -129,7 +129,7 @@ Nov 02 14:24:02 server sshd[45345]: Failed password for jenkins from 203.0.113.4
   },
   "agent": {
     "id": "001",
-    "name": "neural-lab",
+    "name": "production-server-1",
     "ip": "203.0.113.10"
   },
   "data": {
