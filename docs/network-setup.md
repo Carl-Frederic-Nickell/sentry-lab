@@ -201,7 +201,7 @@ sudo sysctl -p
 sudo tailscale up --advertise-routes=192.168.1.0/24 --accept-routes
 ```
 
-**Important**: Replace `192.168.1.0/24` with your actual private subnet.
+**Note**: In my setup, I advertised `192.168.1.0/24` where the Wazuh Manager resides. Adjust the subnet to match your network architecture.
 
 ### Step 4: Approve Subnet Routes (Tailscale Admin Console)
 
